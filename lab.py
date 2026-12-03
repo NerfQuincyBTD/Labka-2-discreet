@@ -8,8 +8,20 @@ def read_incidence_matrix(filename: str) -> list[list[int]]:
     :param str filename: path to file
     :returns list[list[int]]: the incidence matrix of a given graph
     """
-    pass
+    matrix = []
+    edge = 0
+    graph = read_adjacency_dict(filename)
+    width = sum(map(len, graph.values()))
+    for _ in range (len(graph)):
+        matrix.append([0] * width)
 
+    for key, values in graph.items():
+        for value in values:
+            matrix[value][edge] = 1
+            matrix[key][edge] = -1
+            edge += 1
+
+    return matrix
 
 
 
