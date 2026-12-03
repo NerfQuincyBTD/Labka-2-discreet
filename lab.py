@@ -11,12 +11,25 @@ def read_incidence_matrix(filename: str) -> list[list[int]]:
     pass
 
 
+
+
 def read_adjacency_matrix(filename: str) -> list[list[int]]:
     """
     :param str filename: path to file
     :returns list[list[int]]: the adjacency matrix of a given graph
     """
-    pass
+    matrix = []
+    graph = read_adjacency_dict(filename)
+    n = len(graph)
+    for _ in range(n):
+        matrix.append([0] * n)
+
+
+    for key, values in graph.items():
+        for value in values:
+            matrix[key][value] = 1
+
+    return matrix
 
 
 def read_adjacency_dict(filename: str) -> dict[int, list[int]]:
@@ -24,8 +37,17 @@ def read_adjacency_dict(filename: str) -> dict[int, list[int]]:
     :param str filename: path to file
     :returns dict[int, list[int]]: the adjacency dict of a given graph
     """
-    pass
+    graph = {}
 
+    with open(filename, encoding="utf-8") as file:
+        for line in file:
+            line = line.strip().split()
+            if line[0].isdigit():
+                if int(line[0]) not in graph:
+                    graph[int(line[0])] = []
+                graph[int(line[0])].append(int(line[-1].strip(";")))
+
+    return graph
 
 def iterative_adjacency_dict_dfs(graph: dict[int, list[int]], start: int) -> list[int]:
     """
@@ -133,4 +155,4 @@ def adjacency_dict_radius(graph: dict[int, list[int]]) -> int:
 if __name__ == "__main__":
     import doctest
 
-    doctest.testmod()
+    doctest.testmod(verbose=True)
