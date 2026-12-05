@@ -131,6 +131,7 @@ def recursive_adjacency_dict_dfs(graph: dict[int, list[int]], start: int) -> lis
 
     return finished_order
 
+
 def recursive_adjacency_matrix_dfs(graph: list[list[int]], start: int) -> list[int]:
     """
     :param list[list[int]] graph: the adjacency matrix of a given graph
@@ -156,6 +157,31 @@ def recursive_adjacency_matrix_dfs(graph: list[list[int]], start: int) -> list[i
     return finished_order
 
 
+def recursive_incidence_matrix_dfs(graph: list[list[int]], start: int) -> list[int]:
+    """
+    :param list[list[int]] graph: the adjacency matrix of a given graph
+    :param int start: start vertex of search
+    :returns list[int]: the dfs traversal of the graph
+    >>> recursive_adjacency_matrix_dfs([[0, 1, 1], [1, 0, 1], [1, 1, 0]], 0)
+    [0, 1, 2]
+    >>> recursive_adjacency_matrix_dfs([[0, 1, 1, 0], [1, 0, 1, 1], [1, 1, 0, 0], [0, 0, 0, 0]], 0)
+    [0, 1, 2, 3]
+    """
+    visited = set()
+    finished_order = []
+
+    def dfs(row):
+        visited.add(row)
+        finished_order.append(row)
+        for index, item in enumerate(graph[row]):
+            if item == -1:
+                for other_vertex in range(len(graph)):
+                    if graph[other_vertex][index] == 1 and other_vertex not in visited:
+                        dfs(other_vertex)
+
+    dfs(start)
+
+    return finished_order
 
 
 def iterative_adjacency_dict_bfs(graph: dict[int, list[int]], start: int) -> list[int]:
