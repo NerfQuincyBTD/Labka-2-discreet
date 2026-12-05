@@ -115,8 +115,21 @@ def recursive_adjacency_dict_dfs(graph: dict[int, list[int]], start: int) -> lis
     >>> recursive_adjacency_dict_dfs({0: [1, 2], 1: [0, 2, 3], 2: [0, 1], 3: []}, 0)
     [0, 1, 2, 3]
     """
-    pass
+    visited = set()
+    finished_order = []
 
+    def dfs(variable):
+        visited.add(variable)
+        finished_order.append(variable)
+        for value in graph[variable]:
+            if value in visited:
+                continue
+            dfs(value)
+
+
+    dfs(start)
+
+    return finished_order
 
 def recursive_adjacency_matrix_dfs(graph: list[list[int]], start: int) -> list[int]:
     """
@@ -128,7 +141,21 @@ def recursive_adjacency_matrix_dfs(graph: list[list[int]], start: int) -> list[i
     >>> recursive_adjacency_matrix_dfs([[0, 1, 1, 0], [1, 0, 1, 1], [1, 1, 0, 0], [0, 0, 0, 0]], 0)
     [0, 1, 2, 3]
     """
-    pass
+    visited = set()
+    finished_order = []
+
+    def dfs(row):
+        visited.add(row)
+        finished_order.append(row)
+        for index, item in enumerate(graph[row]):
+            if item == 1 and index not in visited:
+                dfs(index)
+
+    dfs(start)
+
+    return finished_order
+
+
 
 
 def iterative_adjacency_dict_bfs(graph: dict[int, list[int]], start: int) -> list[int]:
