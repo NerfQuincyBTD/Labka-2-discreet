@@ -282,6 +282,8 @@ def adjacency_dict_radius(graph: dict[int, list[int]]) -> int:
                 radius = biggest
 
     return radius
+
+
 def iterative_incidence_matrix_dfs(graph: list[list[int]], start: int) -> list[int]:
     """
     :param list[list[int]] graph: the incidence matrix of a given graph
@@ -443,6 +445,7 @@ def run_analysis():
     plt.legend()
     plt.savefig("graphs.png")
     print(times)
+
 
 if __name__ == "__main__":
     import doctest
