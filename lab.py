@@ -185,7 +185,23 @@ def adjacency_matrix_radius(graph: list[list[int]]) -> int:
     >>> adjacency_matrix_radius([[0, 1, 1, 0], [1, 0, 1, 1], [1, 1, 0, 0], [0, 1, 0, 0]])
     1
     """
-    pass
+    radius = None
+    for i in range(len(graph)):
+        visited = [i]
+        q = [(i, 0)]
+        biggest = 0
+        while q:
+            vertex, dist = q.pop(0)
+            biggest = dist
+            for j, val in enumerate(graph[vertex]):
+                if val == 1 and j not in visited:
+                    visited.append(j)
+                    q.append((j, dist + 1))
+        if len(visited) == len(graph):
+            if radius == None or biggest < radius:
+                radius = biggest
+
+    return radius
 
 
 def adjacency_dict_radius(graph: dict[int, list[int]]) -> int:
@@ -197,7 +213,23 @@ def adjacency_dict_radius(graph: dict[int, list[int]]) -> int:
     >>> adjacency_dict_radius({0: [1, 2], 1: [0, 2, 3], 2: [0, 1], 3: [1]})
     1
     """
-    pass
+    radius = None
+    for i in graph:
+        visited = [i]
+        q = [(i, 0)]
+        biggest = 0
+        while q:
+            vertex, dist = q.pop(0)
+            biggest = dist
+            for j in graph[vertex]:
+                if j not in visited:
+                    visited.append(j)
+                    q.append((j, dist + 1))
+        if len(visited) == len(graph):
+            if radius == None or biggest < radius:
+                radius = biggest
+
+    return radius
 
 
 if __name__ == "__main__":
