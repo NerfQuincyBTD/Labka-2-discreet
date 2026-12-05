@@ -283,7 +283,69 @@ def adjacency_dict_radius(graph: dict[int, list[int]]) -> int:
                 radius = biggest
 
     return radius
+def iterative_incidence_matrix_dfs(graph: list[list[int]], start: int) -> list[int]:
+    """
+    :param list[list[int]] graph: the incidence matrix of a given graph
+    :param int start: start vertex of search
+    :returns list[int]: the dfs traversal of the graph
+    >>> iterative_incidence_matrix_dfs([[-1, -1, 1, 0, 1, 0], [1, 0, -1, -1, 0, 1], [0, 1, 0, 1, -1, -1]], 0)
+    [0, 1, 2]
+    """
+    graph_dict = {}
+    for i in range(len(graph)):
+        graph_dict[i] = []
+    for j in range(len(graph[0])):
+        from_vertex = to_vertex = None
+        for i, row in enumerate(graph):
+            if row[j] == -1:
+                from_vertex = i
+            if row[j] == 1:
+                to_vertex = i
+        graph_dict[from_vertex].append(to_vertex)
+    return iterative_adjacency_dict_dfs(graph_dict, start)
 
+
+def iterative_incidence_matrix_bfs(graph: list[list[int]], start: int) -> list[int]:
+    """
+    :param list[list[int]] graph: the incidence matrix of a given graph
+    :param int start: start vertex of search
+    :returns list[int]: the bfs traversal of the graph
+    >>> iterative_incidence_matrix_bfs([[-1, -1, 1, 0, 1, 0], [1, 0, -1, -1, 0, 1], [0, 1, 0, 1, -1, -1]], 0)
+    [0, 1, 2]
+    """
+    graph_dict = {}
+    for i in range(len(graph)):
+        graph_dict[i] = []
+    for j in range(len(graph[0])):
+        from_vertex = to_vertex = None
+        for i, row in enumerate(graph):
+            if row[j] == -1:
+                from_vertex = i
+            if row[j] == 1:
+                to_vertex = i
+        graph_dict[from_vertex].append(to_vertex)
+    return iterative_adjacency_dict_bfs(graph_dict, start)
+
+
+def incidence_matrix_radius(graph: list[list[int]]) -> int:
+    """
+    :param list[list[int]] graph: the incidence matrix of a given graph
+    :returns int: the radius of the graph
+    >>> incidence_matrix_radius([[-1, -1, 1, 0, 1, 0], [1, 0, -1, -1, 0, 1], [0, 1, 0, 1, -1, -1]])
+    1
+    """
+    graph_dict = {}
+    for i in range(len(graph)):
+        graph_dict[i] = []
+    for j in range(len(graph[0])):
+        from_vertex = to_vertex = None
+        for i, row in enumerate(graph):
+            if row[j] == -1:
+                from_vertex = i
+            if row[j] == 1:
+                to_vertex = i
+        graph_dict[from_vertex].append(to_vertex)
+    return adjacency_dict_radius(graph_dict)
 
 if __name__ == "__main__":
     import doctest
