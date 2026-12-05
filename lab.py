@@ -1,8 +1,6 @@
 """
 Lab 2 template
 """
-import time
-import matplotlib.pyplot as plt
 
 def read_incidence_matrix(filename: str) -> list[list[int]]:
     """
@@ -349,39 +347,6 @@ def incidence_matrix_radius(graph: list[list[int]]) -> int:
     return adjacency_dict_radius(graph_dict)
 
 # 5 завдання
-sizes = [100, 200, 400, 800]
-names = ["DFS словник", "DFS матриця", "BFS словник", "BFS матриця"]
-times = [[], [], [], []]
-
-for n in sizes:
-    matrix = [[0] * n for i in range(n)]
-    graph = {i: [] for i in range(n)}
-    for i in range(n):
-        for j in (i + 1, i + 2):
-            if j < n:
-                matrix[i][j] = 1
-                graph[i].append(j)
-    funcs = [
-        (iterative_adjacency_dict_dfs, graph),
-        (iterative_adjacency_matrix_dfs, matrix),
-        (iterative_adjacency_dict_bfs, graph),
-        (iterative_adjacency_matrix_bfs, matrix),
-    ]
-    for k, (func, g) in enumerate(funcs):
-        start = time.perf_counter()
-        func(g, 0)
-        times[k].append(time.perf_counter() - start)
-
-for k in range(4):
-    plt.plot(sizes, times[k], marker="o", label=names[k])
-plt.xlabel("кількість вершин")
-plt.ylabel("час, с")
-plt.legend()
-plt.savefig("graphs.png")
-print(times)
-
-
-# 6 завдання
 def cycle_search_dict(graph: dict) -> list:
     path = []
     on_path = set()
@@ -444,9 +409,42 @@ def cycle_search_incidence(graph: list) -> list:
 
     return cycle_search_dict(graph_dict)
 
+def run_analysis():
+    import time
+    import matplotlib.pyplot as plt
 
+    sizes = [100, 200, 400, 800]
+    names = ["DFS словник", "DFS матриця", "BFS словник", "BFS матриця"]
+    times = [[], [], [], []]
+
+    for n in sizes:
+        matrix = [[0] * n for i in range(n)]
+        graph = {i: [] for i in range(n)}
+        for i in range(n):
+            for j in (i + 1, i + 2):
+                if j < n:
+                    matrix[i][j] = 1
+                    graph[i].append(j)
+        funcs = [
+            (iterative_adjacency_dict_dfs, graph),
+            (iterative_adjacency_matrix_dfs, matrix),
+            (iterative_adjacency_dict_bfs, graph),
+            (iterative_adjacency_matrix_bfs, matrix),
+        ]
+        for k, (func, g) in enumerate(funcs):
+            begin = time.perf_counter()
+            func(g, 0)
+            times[k].append(time.perf_counter() - begin)
+
+    for k in range(4):
+        plt.plot(sizes, times[k], marker="o", label=names[k])
+    plt.xlabel("кількість вершин")
+    plt.ylabel("час, с")
+    plt.legend()
+    plt.savefig("graphs.png")
+    print(times)
 
 if __name__ == "__main__":
     import doctest
 
-    doctest.testmod(verbose=True)
+    doctest.testmod()
