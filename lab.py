@@ -1,7 +1,8 @@
 """
 Lab 2 template
 """
-
+import time
+import matplotlib.pyplot as plt
 
 def read_incidence_matrix(filename: str) -> list[list[int]]:
     """
@@ -283,6 +284,104 @@ def adjacency_dict_radius(graph: dict[int, list[int]]) -> int:
                 radius = biggest
 
     return radius
+
+
+# 5 завдання
+sizes = [100, 200, 400, 800]
+names = ["DFS словник", "DFS матриця", "BFS словник", "BFS матриця"]
+times = [[], [], [], []]
+
+for n in sizes:
+    matrix = [[0] * n for i in range(n)]
+    graph = {i: [] for i in range(n)}
+    for i in range(n):
+        for j in (i + 1, i + 2):
+            if j < n:
+                matrix[i][j] = 1
+                graph[i].append(j)
+    funcs = [
+        (iterative_adjacency_dict_dfs, graph),
+        (iterative_adjacency_matrix_dfs, matrix),
+        (iterative_adjacency_dict_bfs, graph),
+        (iterative_adjacency_matrix_bfs, matrix),
+    ]
+    for k, (func, g) in enumerate(funcs):
+        start = time.perf_counter()
+        func(g, 0)
+        times[k].append(time.perf_counter() - start)
+
+for k in range(4):
+    plt.plot(sizes, times[k], marker="o", label=names[k])
+plt.xlabel("кількість вершин")
+plt.ylabel("час, с")
+plt.legend()
+plt.savefig("graphs.png")
+print(times)
+
+
+# 6 завдання
+def cycle_search_dict(graph: dict) -> list:
+    path = []
+    on_path = set()
+    cycles = []
+
+
+    def search_neighbours(neighbours):
+        start = path[0]
+        for item in neighbours:
+            if item == start:
+                cycles.append(path + [start])
+            if item not in on_path:
+                path.append(item)
+                on_path.add(item)
+                search_neighbours(graph[item])
+                last = path.pop()
+                on_path.remove(last)
+
+    for vertex in graph:
+        neighbours = graph[vertex]
+        path = [vertex]
+        on_path = {vertex}
+        search_neighbours(neighbours)
+
+    original_cycles = []
+    seen = set()
+    for item in cycles:
+        updated_cycle = item[:-1]
+        msmallest = min(updated_cycle)
+        position = updated_cycle.index(msmallest)
+        updated_cycle = updated_cycle[position:] + updated_cycle[:position]
+        cycle_key = tuple(updated_cycle)
+        if cycle_key not in seen:
+            seen.add(cycle_key)
+            original_cycles.append(item)
+
+    return original_cycles
+
+
+def cycle_search_adjacency(graph: list) -> list:
+    graph_dict = {}
+    for indix, row in enumerate(graph):
+        graph_dict.setdefault(indix, [])
+        for index, value in enumerate(row):
+            if value == 1:
+                graph_dict[indix].append(index)
+
+    return cycle_search_dict(graph_dict)
+
+
+def cycle_search_incidence(graph: list) -> list:
+    graph_dict = {}
+    for index, row in enumerate(graph):
+        graph_dict.setdefault(index, [])
+        for indix, item in enumerate(row):
+            if item == -1:
+                for other_vertex in range(len(graph)):
+                    if graph[other_vertex][indix] == 1:
+                        graph_dict[index].append(other_vertex)
+
+    return cycle_search_dict(graph_dict)
+
 
 
 if __name__ == "__main__":
